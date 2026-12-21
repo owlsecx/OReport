@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OReport
+Comment=Pentest report & findings generator (CVSS 3.1, MD/HTML/JSON export)
+Exec=OReport
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OCore;
+Keywords=OReport;owlsec;security;pentest;report;cvss;findings;
+StartupNotify=true

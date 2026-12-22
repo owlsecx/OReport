@@ -8,7 +8,7 @@ version = "1.0"
 description = "Penetration-test report and findings generator — findings manager with CWE tagging and evidence hashing, CVSS 3.1 calculator, JSON/CSV and Nessus/Nmap import, redaction, and Markdown/HTML/TXT/JSON/CSV report rendering"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ['report', 'pentest', 'findings', 'cvss', 'cwe', 'owlsec']
 classifiers = [

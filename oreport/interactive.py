@@ -524,7 +524,7 @@ def module_redact_text() -> None:
     if not txt:
         return
     r = Redactor(ips=CONFIG.get("redact_ips", True), emails=CONFIG.get("redact_emails", True),
-                 secrets=CONFIG.get("redact_secrets", True), hosts=CONFIG.get("redact_hosts", False))
+                 secrets=CONFIG.get("redact_secrets", True), hosts=CONFIG.get("redact_hosts", True))
     out = r.text(txt)
     section("Redacted")
     for ln in out.splitlines():

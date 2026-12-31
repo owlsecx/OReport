@@ -221,14 +221,18 @@ _SEV_COLOR = {"Critical": C.MAGENTA + C.BOLD, "High": C.RED + C.BOLD, "Medium": 
 _SEV_HEX   = {"Critical": "#9b1c5a", "High": "#d9342b", "Medium": "#e8881a",
               "Low": "#c9b11a", "Info": "#3a7bd5"}
 
-def norm_severity(s: Any) -> str:
+def known_severity(s: Any) -> bool:
+    """Is this one of the names norm_severity() understands?"""
+    return norm_severity(s, "") != ""
+
+def norm_severity(s: Any, unknown: str = "Info") -> str:
     t = str(s or "").strip().lower()
     mapping = {"critical": "Critical", "crit": "Critical", "4": "Critical", "c": "Critical",
                "high": "High", "h": "High", "3": "High", "medium": "Medium", "med": "Medium",
                "moderate": "Medium", "m": "Medium", "2": "Medium", "low": "Low", "l": "Low",
                "1": "Low", "info": "Info", "informational": "Info", "none": "Info",
                "i": "Info", "0": "Info", "note": "Info"}
-    return mapping.get(t, "Info")
+    return mapping.get(t, unknown)
 
 def sev_label(sev: str) -> str:
     s = norm_severity(sev)

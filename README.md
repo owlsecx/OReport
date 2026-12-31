@@ -3,14 +3,18 @@
 <p align="center"><b>Pentest Report & Findings Generator</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-OCore-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCore"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCore-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
+<p align="center">
+  <a href="https://github.com/owlsecx/OReport/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
@@ -30,6 +34,8 @@ OReport is a penetration-test report and findings generator. It manages findings
 - Import from JSON/CSV plus Nessus- and Nmap-style CSV parsers
 - Render Markdown, self-contained HTML, TXT, JSON and CSV outputs
 - Redaction engine and a scoring dashboard with trend diffing against previous reports
+- **Client-safe export hides host names** — also single names such as `DC01` from the affected assets and the scope
+- **Unknown severities are reported**, never silently listed as Info
 
 ---
 
@@ -65,18 +71,26 @@ python3 -m oreport --help
 
 A Python package (`oreport/`): `analytics`, `cli`, `config`, `constants`, `cvss`, `cwe`, `deps`, `entry_point`, `evidence`, `importer`, `interactive`, `menu`, `model`, `redaction`, `render`, `save`, `session`, `sla`, `trends`, `ui`.
 
+---
+
 ## 🤝 Feedback and security
 
 Report suspected vulnerabilities privately to **team@owlsec.org**. See the [security policy](https://github.com/owlsecx/owl-os/blob/main/SECURITY.md).
 
-For non-security bugs and suggestions, [open an issue](https://github.com/owlsecx/OReport/issues).
+For non-security bugs and suggestions, [open an issue](https://github.com/owlsecx/OReport/issues). Pull requests are welcome.
 
-See [TRUST.md](https://github.com/owlsecx/owl-os/blob/main/TRUST.md) for release verification and licensing information.
+---
 
 ## 📦 Part of OwlSec Toolkit
 
 This tool is part of the [OwlSec collection](https://github.com/owlsecx/owl-os#tools) of 313 open-source tools. [Owl OS 1.0 Security Core](https://owlsec.org) includes 275+ original tools and 100+ industry-standard tools.
 
+🔗 [owlsec.org](https://owlsec.org)
+
+---
+
 ## ©️ License
 
-© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU General Public License v3.0 only](LICENSE) (SPDX: `GPL-3.0-only`).
+© 2026 Khaled.s.Haddad / Owlsec LLC
+
+Released under the [GNU General Public License v3.0 only](LICENSE) (SPDX: `GPL-3.0-only`).

@@ -1,8 +1,9 @@
 
 
 from __future__ import annotations
+import sys
+
 from .deps import Any, Dict, List, Path, Tuple, csv, io, json, re, uuid
-from .cvss import norm_severity
 from .model import find_finding, log_event, normalize_finding
 from .ui import split_list, stamp
 
@@ -77,7 +78,7 @@ def import_nessus_rows(rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
             if lr.get("cve"):
                 refs.insert(0, lr["cve"])
             g = {"title": lr.get("name") or f"Plugin {key}",
-                 "severity": norm_severity(risk if risk else "info"),
+                 "severity": risk if risk else "info",
                  "cvss_vector": lr.get("cvss v3.0 vector") or lr.get("cvss v3.1 vector") or "",
                  "cvss_score": lr.get("cvss v3.0 base score") or lr.get("cvss v3.1 base score")
                                or lr.get("cvss v2.0 base score") or "",
@@ -190,7 +191,10 @@ def merge_imported(proj: Dict[str, Any], raws: List[Dict[str, Any]],
         raw = dict(raw)
         if raw.get("id") and find_finding(proj, str(raw["id"])):
             raw.pop("id")
-        f = normalize_finding(raw, proj)
+        f = normalize_finding(raw, proj, mark=True)
+        odd = f.pop("_odd_severity", "")
+        if odd:
+            print(f"[!] unknown severity \"{odd}\" listed as {f['severity']}: {f['title']}", file=sys.stderr)
         key = (f["title"].lower(), f["severity"])
         if dedupe and key in index:
             tgt = index[key]

@@ -4,7 +4,7 @@ from __future__ import annotations
 from .deps import Any, Dict, List, Optional, Path, Tuple, json, os, re, uuid
 from .config import CONFIG, _PROJECT_DIR
 from .constants import __author__, __version__
-from .cvss import _SEV_RANK, cvss_safe, cvss_severity, norm_severity
+from .cvss import _SEV_RANK, cvss_safe, cvss_severity, known_severity, norm_severity
 from .cwe import norm_cwe
 from .evidence import hash_evidence
 from .ui import err, split_list, stamp, today
@@ -162,7 +162,7 @@ def _derive_impact(f: Dict[str, Any]) -> str:
     return {"Critical": "Severe", "High": "Major", "Medium": "Moderate",
             "Low": "Minor", "Info": "Negligible"}[norm_severity(f.get("severity"))]
 
-def normalize_finding(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def _normalize(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Coerce any finding-like dict into the canonical schema."""
     f: Dict[str, Any] = {k: raw.get(k) for k in _FINDING_FIELDS}
     f["title"] = str(raw.get("title") or raw.get("name") or "Untitled finding").strip()[:300]
@@ -187,6 +187,8 @@ def normalize_finding(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None
             f["severity"] = "Info" if s == "None" else s
         else:
             f["severity"] = "Info"
+    odd = str(raw.get("severity") or "").strip()
+    f["_odd_severity"] = odd if odd and not known_severity(odd) and not res else ""
     f["cwe"] = norm_cwe(raw.get("cwe"))
     f["affected_assets"] = split_list(raw.get("affected_assets") or raw.get("assets")
                                       or raw.get("host") or [])
@@ -202,6 +204,9 @@ def normalize_finding(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None
             f["evidence"].append(e)
         elif isinstance(e, str) and e.strip():
             f["evidence"].append(hash_evidence(e))
+    if f["_odd_severity"]:
+        f["notes"] = (f["notes"] + "\n" if f["notes"] else "") + \
+            f'Severity in the source: "{odd}" (not known, listed as {f["severity"]}).'
     st = str(raw.get("status") or "Open").strip().title()
     f["status"] = st if st in _STATUSES else "Open"
     f["likelihood"] = raw.get("likelihood") if raw.get("likelihood") in _LIKELIHOODS \
@@ -211,6 +216,14 @@ def normalize_finding(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None
     f["id"] = str(raw.get("id") or (next_finding_id(proj) if proj else uuid.uuid4().hex[:8]))
     f["created"] = raw.get("created") or stamp()
     f["updated"] = raw.get("updated") or f["created"]
+    return f
+
+def normalize_finding(raw: Dict[str, Any], proj: Optional[Dict[str, Any]] = None,
+                      mark: bool = False) -> Dict[str, Any]:
+    """Finding in the canonical schema; mark keeps the note on an unknown severity."""
+    f = _normalize(raw, proj)
+    if not mark:
+        f.pop("_odd_severity", None)
     return f
 
 def sort_findings(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

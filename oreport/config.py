@@ -23,7 +23,7 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
     "redact_ips":      True,
     "redact_emails":   True,
     "redact_secrets":  True,
-    "redact_hosts":    False,
+    "redact_hosts":    True,
     "include_info":    True,
     "sla_critical":    7,
     "sla_high":        30,

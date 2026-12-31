@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oreport"
-version = "1.0"
+version = "2.0.0"
 description = "Penetration-test report and findings generator — findings manager with CWE tagging and evidence hashing, CVSS 3.1 calculator, JSON/CSV and Nessus/Nmap import, redaction, and Markdown/HTML/TXT/JSON/CSV report rendering"
 readme = "README.md"
 requires-python = ">=3.8"

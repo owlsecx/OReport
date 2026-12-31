@@ -5,7 +5,7 @@ from .deps import Any, Dict, List, Optional, Path, argparse, csv, datetime, json
 from .analytics import executive_summary, finding_stats, risk_matrix, severity_distribution
 from .config import CONFIG, _APP_DIR, save_config
 from .constants import __author__, __edition__, __version__, __website__
-from .cvss import CVSSError, cvss_calculate, render_cvss
+from .cvss import CVSSError, cvss_calculate, known_severity, render_cvss
 from .evidence import hash_evidence
 from .importer import import_findings, merge_imported
 from .model import find_finding, list_projects, load_project, log_event, new_project, normalize_finding, project_dir, project_path_for, save_project, sort_findings
@@ -183,6 +183,9 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
                 cvss_calculate(args.vector)
             except CVSSError as e:
                 print(f"[ERROR] invalid --vector: {e}", file=sys.stderr); return 1
+        if args.severity and not known_severity(args.severity):
+            print(f"[ERROR] unknown severity: {args.severity} (Critical, High, Medium, Low, Info)",
+                  file=sys.stderr); return 1
         evid = []
         for e in args.evidence:
             rec = hash_evidence(e)
